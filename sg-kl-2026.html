@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>🦁 SG–KL 2026 Trip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#EAE6DF;--surface:#F5F2EC;--surface2:#DEDAD2;
+  --border:#C8C2B6;--border2:#B0A898;
+  --navy:#1a327a;--navy-soft:#d4dff0;--navy-mid:#3a5294;
+  --steel:#a8bdcf;--steel-soft:#dce8f0;
+  --kl:#1a5e8a;--kl-soft:#d0e6f5;--kl-border:rgba(26,94,138,0.25);
+  --ink:#0D1A3A;--text:#1E2D4A;--sub:#3A4F6E;--muted:#5A6F8A;--light:#7A8FA8;
+  --sg:#1a327a;--sg-soft:#d4dff0;--sg-border:rgba(26,50,122,0.25);
+  --id:#7a4a00;--id-soft:#f5e6cc;
+  --walk-c:#1a6642;--walk-bg:#d4eddf;
+  --transit-c:#1a327a;--transit-bg:#d4dff0;
+  --drive-c:#6B3A8A;--drive-bg:#e8d8f5;
+  --price-c:#1a4a6a;--star-c:#8a4a00;--star-bg:#fef0d0;
+  --fh:'Roboto',sans-serif;
+  --fs:'Lucida Grande','Lucida Sans Unicode',Geneva,Verdana,sans-serif;
+  --fb:'Poppins',sans-serif;
+}
+body{font-family:var(--fb);background:var(--bg);color:var(--text);min-height:100vh;-webkit-tap-highlight-color:transparent}
+a{text-decoration:none}
+/* HEADER */
+.hdr{background:var(--navy);padding:0 16px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(26,50,122,0.3)}
+.logo{font-family:var(--fh);font-size:17px;font-weight:900;color:#FFF}
+.logo-acc{color:var(--steel)}
+.days-left{font-family:var(--fs);font-size:11px;font-weight:bold;color:var(--navy);background:var(--steel-soft);padding:4px 12px;border-radius:99px;border:1.5px solid var(--steel)}
+/* BANNER */
+.banner{background:linear-gradient(150deg,var(--navy) 0%,#1E3F8F 60%,#1a5e8a 100%);padding:20px 16px 18px;border-bottom:3px solid var(--steel);position:relative;overflow:hidden}
+.banner::after{content:"✈";position:absolute;right:16px;top:50%;transform:translateY(-50%) rotate(35deg);font-size:80px;opacity:0.07}
+.b-flags{font-size:22px;margin-bottom:4px}
+.b-title{font-family:var(--fh);font-size:20px;font-weight:900;color:#FFF;margin-bottom:3px}
+.b-sub{font-family:var(--fs);font-size:11px;color:var(--steel);margin-bottom:3px;font-weight:bold}
+.b-dep{font-family:var(--fs);font-size:10px;color:#c8daea;font-weight:bold;margin-bottom:12px}
+.b-hotels{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.htag{font-family:var(--fs);font-size:11px;font-weight:bold;padding:5px 11px;border-radius:8px;display:flex;align-items:center;gap:4px}
+.htag-sg{background:rgba(168,189,207,0.25);color:#dceefa;border:1px solid rgba(168,189,207,0.5)}
+.htag-kl{background:rgba(168,189,207,0.15);color:#c5e0f5;border:1px solid rgba(168,189,207,0.4)}
+.stats{display:flex;gap:18px}
+.sv{font-family:var(--fh);font-size:20px;font-weight:900;color:var(--steel)}
+.sl{font-family:var(--fb);font-size:9px;color:rgba(168,189,207,0.8);text-transform:uppercase;letter-spacing:0.5px;font-weight:500}
+/* TABS */
+.tabs{display:flex;overflow-x:auto;background:var(--surface);border-bottom:2px solid var(--border);position:sticky;top:56px;z-index:90;scrollbar-width:none;box-shadow:0 1px 6px rgba(26,50,122,0.08)}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:12px 13px;font-family:var(--fs);font-size:11px;font-weight:bold;cursor:pointer;border:none;background:none;color:var(--muted);border-bottom:2.5px solid transparent;white-space:nowrap;transition:all 0.2s}
+.tab.active{color:var(--navy);border-bottom-color:var(--navy)}
+.tab:hover:not(.active){color:var(--sub)}
+/* CONTENT */
+.content{padding:14px 12px 80px;max-width:480px;margin:0 auto}
+/* DAY PILLS */
+.day-pills{display:flex;gap:7px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none;margin-bottom:6px}
+.day-pills::-webkit-scrollbar{display:none}
+.dp{flex:none;padding:7px 12px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface);cursor:pointer;transition:all 0.2s;text-align:center;min-width:58px;user-select:none}
+.dp.asg{border-color:var(--navy);background:var(--sg-soft)}
+.dp.akl{border-color:var(--kl);background:var(--kl-soft)}
+.dp-n{font-family:var(--fh);font-size:13px;font-weight:900;color:var(--sub)}
+.dp.asg .dp-n{color:var(--navy)}
+.dp.akl .dp-n{color:var(--kl)}
+.dp-l{font-family:var(--fb);font-size:9px;color:var(--muted);font-weight:400}
+/* LEGEND */
+.legend{display:flex;gap:7px;flex-wrap:wrap;padding:8px 11px;background:var(--surface);border:1px solid var(--border);border-radius:11px;margin-bottom:11px}
+/* CITY BADGE */
+.cbadge{display:inline-flex;align-items:center;gap:4px;font-family:var(--fs);font-size:10px;font-weight:bold;padding:3px 10px;border-radius:99px;margin-bottom:9px}
+.cbadge.sg{background:var(--sg-soft);color:var(--navy);border:1.5px solid var(--sg-border)}
+.cbadge.kl{background:var(--kl-soft);color:var(--kl);border:1.5px solid var(--kl-border)}
+.cbadge.id{background:var(--id-soft);color:var(--id);border:1.5px solid rgba(122,74,0,0.25)}
+/* NOTE BOX */
+.nbox{display:flex;gap:8px;align-items:flex-start;padding:8px 11px;background:#fef3cd;border:1px solid #f0c040;border-radius:9px;margin-bottom:11px;font-family:var(--fb);font-size:11px;color:#7a5200;font-weight:500;line-height:1.5}
+/* ITIN HEADER */
+.ih{margin-bottom:11px}
+.ih-t{font-family:var(--fh);font-size:15px;font-weight:700;color:var(--ink);margin-bottom:2px}
+.ih-h{font-family:var(--fb);font-size:11px;color:var(--muted);font-weight:400}
+/* FLIGHT CARD */
+.fc{background:var(--navy);border:1px solid var(--navy-mid);border-radius:13px;padding:12px 14px;margin-bottom:13px}
+.fc-r{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.fc-city{font-family:var(--fh);font-size:19px;font-weight:900;color:#FFF}
+.fc-arr{color:var(--steel);font-size:13px;flex:1;text-align:center}
+.fc-m{display:flex;gap:12px;flex-wrap:wrap}
+.fc-mi{font-family:var(--fb);font-size:10px;color:rgba(168,189,207,0.85);font-weight:400}
+.fc-mi b{font-family:var(--fs);color:#FFF;font-weight:bold}
+/* TIMELINE */
+.tl{display:flex;flex-direction:column}
+.ti{display:flex;gap:10px;position:relative}
+.ti:not(:last-child)::before{content:"";position:absolute;left:36px;top:32px;bottom:-1px;width:1px;background:var(--border)}
+.tl-t{width:36px;text-align:right;padding-top:12px;flex-shrink:0;font-family:var(--fs);font-size:10px;font-weight:bold;color:var(--muted)}
+.td-c{display:flex;flex-direction:column;align-items:center;flex-shrink:0;padding-top:8px}
+.td{width:28px;height:28px;border-radius:8px;background:var(--surface);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:13px;z-index:1}
+.tb{flex:1;padding:8px 0 15px}
+.t-ti{font-family:var(--fs);font-size:13px;font-weight:bold;color:var(--ink);margin-bottom:2px}
+.t-de{font-family:var(--fb);font-size:11px;color:var(--sub);margin-bottom:6px;line-height:1.5;font-weight:400}
+.t-tg{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.tag-p{font-family:var(--fb);font-size:10px;font-weight:500;padding:2px 7px;border-radius:6px;background:#e8f0fa;color:var(--price-c);border:1px solid rgba(26,74,106,0.2)}
+/* NAV PILLS */
+.np{display:inline-flex;align-items:center;gap:4px;font-family:var(--fs);font-size:10px;font-weight:bold;padding:3px 8px;border-radius:6px;transition:all 0.2s;white-space:nowrap;cursor:pointer}
+.nw{background:var(--walk-bg);color:var(--walk-c);border:1px solid rgba(26,102,66,0.3)}
+.nt{background:var(--transit-bg);color:var(--transit-c);border:1px solid rgba(26,50,122,0.3)}
+.nd{background:var(--drive-bg);color:var(--drive-c);border:1px solid rgba(107,58,138,0.3)}
+.nm{background:rgba(26,94,138,0.1);color:var(--kl);border:1px solid rgba(26,94,138,0.25)}
+/* DUAL TABS */
+.dtabs{display:flex;gap:8px;margin-bottom:13px}
+.dtab{flex:1;padding:9px 8px;border-radius:11px;border:1.5px solid var(--border);background:var(--surface);cursor:pointer;transition:all 0.2s;text-align:center;user-select:none}
+.dtab.asg{border-color:var(--navy);background:var(--sg-soft)}
+.dtab.akl{border-color:var(--kl);background:var(--kl-soft)}
+.dt-n{font-family:var(--fh);font-size:13px;font-weight:700;color:var(--sub)}
+.dtab.asg .dt-n{color:var(--navy)}
+.dtab.akl .dt-n{color:var(--kl)}
+.dt-s{font-family:var(--fb);font-size:10px;color:var(--muted);font-weight:400;margin-top:2px}
+/* CAT HEADER */
+.ch{display:flex;align-items:center;gap:7px;font-family:var(--fs);font-size:11px;font-weight:bold;margin:15px 0 8px;padding:7px 11px;background:var(--navy);border-radius:9px;color:#FFF}
+/* FOOD CARD */
+.fc2{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:11px;margin-bottom:7px;transition:border-color 0.2s}
+.fc2:active{border-color:var(--navy)}
+.fn{font-family:var(--fs);font-size:13px;font-weight:bold;color:var(--ink);margin-bottom:3px}
+.fm{font-family:var(--fb);font-size:11px;color:var(--sub);margin-bottom:6px;line-height:1.5;font-weight:400}
+.ff{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px}
+.fp{font-family:var(--fs);font-size:12px;font-weight:bold;color:var(--price-c)}
+.fno{font-family:var(--fb);font-size:10px;color:var(--muted);max-width:55%;text-align:right;line-height:1.4;font-weight:400}
+/* SHOP CARD */
+.sc{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:13px;margin-bottom:12px}
+.sc:active{border-color:var(--navy)}
+.sh{display:flex;align-items:flex-start;justify-content:space-between;gap:7px;margin-bottom:4px}
+.sn{font-family:var(--fh);font-size:14px;font-weight:700;color:var(--ink);line-height:1.2}
+.stag{font-family:var(--fs);font-size:10px;font-weight:bold;padding:3px 7px;border-radius:6px;background:var(--sg-soft);color:var(--navy);border:1px solid var(--sg-border);white-space:nowrap;flex-shrink:0}
+.sar{font-family:var(--fb);font-size:11px;color:var(--muted);margin-bottom:3px;display:flex;align-items:center;gap:4px;font-weight:400}
+.sd{font-family:var(--fb);font-size:11px;color:var(--sub);margin-bottom:9px;line-height:1.5;font-weight:400}
+.sdiv{font-family:var(--fs);font-size:10px;font-weight:bold;color:var(--muted);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:6px;display:flex;align-items:center;gap:7px}
+.sdiv::after{content:"";flex:1;height:1px;background:var(--border)}
+.ir{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border)}
+.ir:last-child{border-bottom:none}
+.is{font-size:12px;flex-shrink:0}
+.in{flex:1;font-family:var(--fb);font-size:11px;font-weight:400;color:var(--text);line-height:1.4}
+.ip{font-family:var(--fs);font-size:11px;font-weight:bold;color:var(--price-c);white-space:nowrap}
+.sb{display:inline-flex;align-items:center;font-family:var(--fb);font-size:9px;font-weight:600;padding:1px 5px;border-radius:4px;background:#fef0d0;color:#8a4a00;border:1px solid rgba(138,74,0,0.2);margin-left:4px}
+.ibar{display:flex;gap:9px;align-items:center;padding:7px 11px;background:var(--navy-soft);border-radius:9px;border:1px solid var(--sg-border);margin-bottom:12px;font-family:var(--fb);font-size:11px;color:var(--sub);font-weight:500}
+/* TIPS */
+.tip{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:9px;display:flex;gap:10px;align-items:flex-start}
+.ti-i{font-size:20px;flex-shrink:0}
+.ti-t{font-family:var(--fs);font-size:13px;font-weight:bold;color:var(--ink);margin-bottom:2px}
+.ti-d{font-family:var(--fb);font-size:11px;color:var(--sub);line-height:1.6;font-weight:400}
+/* CHAT */
+.cw{display:flex;flex-direction:column;height:calc(100vh - 170px);max-height:640px}
+.cmbar{display:flex;gap:10px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none;margin-bottom:4px}
+.cmbar::-webkit-scrollbar{display:none}
+.cm{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;opacity:0.38;transition:opacity 0.2s;flex-shrink:0}
+.cm.act{opacity:1}
+.cav{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-size:13px;font-weight:900;color:white}
+.cavs{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-size:11px;font-weight:900;color:white;flex-shrink:0}
+.cmn{font-family:var(--fb);font-size:10px;color:var(--muted);font-weight:400}
+.msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:9px;padding:4px 0}
+.msg{display:flex;gap:7px;align-items:flex-end}
+.msg.mine{flex-direction:row-reverse}
+.bbl{padding:8px 12px;border-radius:14px;max-width:76%;background:var(--surface);border:1px solid var(--border)}
+.msg.mine .bbl{background:var(--navy);border-color:var(--navy-mid)}
+.msg.mine .bt{color:#FFF}
+.msg.mine .btm{color:rgba(255,255,255,0.5)}
+.bn{font-family:var(--fs);font-size:10px;font-weight:bold;margin-bottom:2px}
+.bt{font-family:var(--fb);font-size:12px;line-height:1.45;font-weight:400;color:var(--text)}
+.btm{font-family:var(--fb);font-size:10px;color:var(--light);margin-top:2px;text-align:right;font-weight:300}
+.ci{display:flex;gap:7px;padding-top:10px;border-top:1px solid var(--border);margin-top:7px}
+.cinp{flex:1;background:var(--surface);border:1.5px solid var(--border);border-radius:99px;padding:9px 14px;color:var(--ink);font-family:var(--fb);font-size:13px;outline:none;font-weight:400}
+.cinp:focus{border-color:var(--navy)}
+.cinp::placeholder{color:var(--light)}
+.csend{width:36px;height:36px;border-radius:50%;background:var(--navy);border:none;cursor:pointer;color:white;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.csel{background:var(--surface);border:1.5px solid var(--border);border-radius:99px;padding:6px 13px;color:var(--ink);font-family:var(--fb);font-size:12px;font-weight:500;outline:none;cursor:pointer;margin-bottom:9px;width:100%}
+/* CURRENCY */
+.cc{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:15px;margin-bottom:12px}
+.cct{font-family:var(--fh);font-size:14px;font-weight:700;color:var(--ink);margin-bottom:12px}
+.ccl{font-family:var(--fs);font-size:10px;font-weight:bold;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.4px}
+.ccr{display:flex;gap:7px;align-items:center;margin-bottom:9px}
+.cci{flex:1;background:var(--bg);border:1.5px solid var(--border);border-radius:9px;padding:9px 12px;color:var(--ink);font-family:var(--fh);font-size:18px;font-weight:700;outline:none}
+.cci:focus{border-color:var(--navy)}
+.ccs{background:var(--bg);border:1.5px solid var(--border);border-radius:9px;padding:8px 10px;color:var(--ink);font-family:var(--fs);font-size:12px;font-weight:bold;outline:none;cursor:pointer}
+.swp{width:34px;height:34px;border-radius:50%;background:var(--surface2);border:1.5px solid var(--border);cursor:pointer;color:var(--navy);font-size:16px;display:flex;align-items:center;justify-content:center;transition:all 0.2s;margin:0 auto}
+.cres{background:var(--navy);border-radius:10px;padding:13px;text-align:center;margin-top:4px}
+.crv{font-family:var(--fh);font-size:24px;font-weight:900;color:var(--steel)}
+.crl{font-family:var(--fb);font-size:11px;color:rgba(168,189,207,0.85);margin-top:3px;font-weight:400}
+.crates{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:11px}
+.rb{background:var(--bg);border-radius:9px;padding:10px;text-align:center;border:1px solid var(--border)}
+.rv{font-family:var(--fs);font-size:12px;font-weight:bold;color:var(--price-c)}
+.rl{font-family:var(--fb);font-size:10px;color:var(--muted);margin-top:2px;font-weight:400}
+.rsrc{font-family:var(--fb);font-size:10px;color:var(--light);text-align:center;margin-top:6px;font-weight:300}
+.qa{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.qb{padding:4px 10px;border-radius:7px;background:var(--bg);border:1px solid var(--border);color:var(--navy);font-family:var(--fb);font-size:11px;font-weight:500;cursor:pointer}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="logo">🦁 SG – KL <span class="logo-acc">2026</span> 🏙</div>
+  <div class="days-left">⏳ 4 Hari Lagi</div>
+</header>
+
+<div class="banner">
+  <div class="b-flags">🇮🇩 → 🇸🇬 🇲🇾</div>
+  <div class="b-title">Singapura & Kuala Lumpur</div>
+  <div class="b-sub">16–21 April 2026 · 6 Hari Perjalanan</div>
+  <div class="b-dep">✈️ Scoot 07:30 WITA dari Makassar · Tiba 10:30 SGT</div>
+  <div class="b-hotels">
+    <a href="https://www.google.com/maps/search/?api=1&query=Google&query_place_id=ChIJJTRVPDcY2jERfYjDpbx1PAo" target="_blank" class="htag htag-sg">🏨 K Hotel 12 (SG) 📍</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=Google&query_place_id=ChIJY6eUJhc3zDERAgkcU7neTfM" target="_blank" class="htag htag-kl">🏨 Astar Hotel BB (KL) 📍</a>
+  </div>
+  <div class="stats">
+    <div><div class="sv">6</div><div class="sl">Hari</div></div>
+    <div><div class="sv" id="stat-kulin">35+</div><div class="sl">Kuliner</div></div>
+    <div><div class="sv">11</div><div class="sl">Toko</div></div>
+    <div><div class="sv">Halal ✓</div><div class="sl">Mayoritas</div></div>
+  </div>
+</div>
+
+<nav class="tabs" id="tabs">
+  <button class="tab active" onclick="showTab('itinerary')">🗺 Jadwal</button>
+  <button class="tab" onclick="showTab('kuliner')">🍽 Kuliner</button>
+  <button class="tab" onclick="showTab('shopping')">🛍 Belanja</button>
+  <button class="tab" onclick="showTab('currency')">💱 Kurs</button>
+  <button class="tab" onclick="showTab('chat')">💬 Chat</button>
+  <button class="tab" onclick="showTab('tips')">💡 Tips</button>
+</nav>
+
+<div class="content">
+  <div id="tab-itinerary"></div>
+  <div id="tab-kuliner" style="display:none"></div>
+  <div id="tab-shopping" style="display:none"></div>
+  <div id="tab-currency" style="display:none"></div>
+  <div id="tab-chat" style="display:none"></div>
+  <div id="tab-tips" style="display:none"></div>
+</div>
+
+<script>
+// ── HELPERS ──────────────────────────────────────────────
+function navUrl(originId, destId, mode) {
+  const base = "https://www.google.com/maps/dir/?api=1";
+  const origin = originId
+    ? "&origin_place_id=" + originId + "&origin=place_id:" + originId
+    : "&origin=My+Location";
+  return base + origin + "&destination_place_id=" + destId + "&destination=place_id:" + destId + "&travelmode=" + mode;
+}
+function placeUrl(id) {
+  return "https://www.google.com/maps/search/?api=1&query=Google&query_place_id=" + id;
+}
+function navPill(originId, destId, mode, label) {
+  const url = navUrl(originId, destId, mode);
+  const icon = mode==="walking"?"🚶":mode==="transit"?"🚇":"🚗";
+  const cls = mode==="walking"?"nw":mode==="transit"?"nt":"nd";
+  return `<a href="${url}" target="_blank" class="np ${cls}">${icon} ${label} · Maps ↗</a>`;
+}
+function placeBtn(id) {
+  if (!id) return "";
+  return `<a href="${placeUrl(id)}" target="_blank" class="np nm">📍 Maps ↗</a>`;
+}
+
+// ── DATA ──────────────────────────────────────────────────
+const PID = {
+  hasanuddin:"ChIJAcfKu877vi0REDZ2rfwLAw8",changi:"ChIJkWXtzVQX2jERS0GQRFiAoFo",
+  wonderfall:"ChIJKeGkUgA92jERQCZGawcvR8w",jewel:"ChIJw3l-FL4X2jERw2pScvHQCbg",
+  kHotel:"ChIJJTRVPDcY2jERfYjDpbx1PAo",astarHotel:"ChIJY6eUJhc3zDERAgkcU7neTfM",
+  geylang:"ChIJ9YySoRAY2jERp62zayDnKuM",uss:"ChIJQ6MVplUZ2jERn1LmNH0DlDA",
+  zamzam:"ChIJbT_FF6UZ2jERsNXpMaOUfzw",mbs:"ChIJA5LATO4Z2jER111V-v6abAI",
+  rasapura:"ChIJx4wPggYZ2jERPhEfmMWjJLs",merlion:"ChIJBTYg1g4Z2jERp_MBbu5erWY",
+  gardensBay:"ChIJMxZ-kwQZ2jERdsqftXeWCWI",satay:"ChIJp6HV3hwZ2jERvuwjdrUPNRg",
+  gardenRhapsody:"ChIJh0XICQMZ2jERc-RPjdU9KKo",spectra:"ChIJJx8l4dkZ2jER4d43CclDwfs",
+  fortCanning:"ChIJVSYjJKIZ2jERpRFinATD52s",nationalGallery:"ChIJFQzeR6cZ2jERgM6--iWeY-U",
+  chijmes:"ChIJNfw8b6QZ2jEREbGYft7-Q4A",kopiCafe:"ChIJPXLGQQAZ2jERWYgAFKpNsW4",
+  bugis:"ChIJj7TW9LoZ2jERQgNlXkKhASQ",ionOrchard:"ChIJu6qq6Y0Z2jERZQZRLwnba5k",
+  luckyPlaza:"ChIJ6xFibZIZ2jERlMTu3Bo6a9c",minangHouse:"ChIJHXFAbZIZ2jERS90bMtDhC3s",
+  fiies:"ChIJSUR2y64Z2jERh5sZkhgNWrQ",hajiLane:"ChIJyQfG_rAZ2jER6Yr2-WKP3mc",
+  mustafa:"ChIJo7SpNMYZ2jER15JNmTE6Ne0",riverCruise:"ChIJIyHR_58Z2jERGs8ou1UQWKg",
+  starmart:"ChIJLQqVlyg2zDERMrrL6a6no4M",orientalKopi:"ChIJq-Q5h-M3zDERLBQZcAMBDpY",
+  monRoti:"ChIJscKUEAA3zDERqOm-0Qi1ApQ",gentingGPO:"ChIJQwP5jDwUzDERqbMpmoMrOxU",
+  skyAvenue:"ChIJnS8ZEgEUzDERPCZ8T9g2rvs",comeTrue:"ChIJmw0bFiw2zDERei3zkCX_FSc",
+  halab:"ChIJqVZVPyo2zDERCKU1GgiDuO4",parentCoKL:"ChIJ8QEjLNc3zDERLTmZmm5x6xg",
+  cheeMeng:"ChIJ1ZMomSk2zDERtdTU18-ORsE",torigen:"ChIJgxlxOCE3zDERBiukftkoKfo",
+  damascus:"ChIJtSj8XCk2zDERqnke9kh98HI",klia2:"ChIJT9FTwpW_zTERH9f-OJEKg0Q",
+  parentCoSG:"ChIJ3fJrNgAZ2jERJkrZAPu3wjQ",chinatown:"ChIJ44PnOnMZ2jERDhzYwdX5qI4",
+  centralMarket:"ChIJVxLq2dFJzDERAmCinEoNs_w",haniffa:"ChIJU5MTpy1IzDERQbi4XskopMY",
+  coldStorageKLCC:"ChIJa6JstNY3zDERP-RpvsG9bNM",pandaEyes:"ChIJaZ7HklQ3zDERgYB3EG1aR18",
+  yaKun:"ChIJ_VomGwAR2jERPZouQ_y9KkI",maxwell:"ChIJseQsTQ0Z2jERqpBTWF0Zf84",
+  lauPaSat:"ChIJ5Y6l4Q0Z2jERYL0KDIjT6v0",
+};
+
+const ITIN = [
+  {day:"DAY 1",label:"Kamis, 16 April 2026",city:"SG",theme:"Makassar → Changi → Jewel → Hotel",hotel:"K Hotel 12 · Lorong 10 Geylang",note:"",items:[
+    {t:"05:00",i:"🏃",ti:"Check-in Bandara Hasanuddin",de:"Kumpul di Bandara Sultan Hasanuddin, Makassar. Proses check-in Scoot paling lambat 05:30 WITA.",pr:"-",tl:"Menuju bandara",or:null,de2:PID.hasanuddin,mo:"driving"},
+    {t:"07:30",i:"✈️",ti:"Penerbangan Makassar → Singapura",de:"Scoot · Estimasi tiba Changi 10:30 SGT",pr:"Tiket Scoot",tl:"Penerbangan ~3 jam",or:PID.hasanuddin,de2:PID.changi,mo:"transit"},
+    {t:"10:30",i:"🛬",ti:"Tiba di Changi Airport",de:"Proses imigrasi & ambil bagasi · estimasi ±30 menit",pr:"-",tl:"Di dalam Changi",or:null,de2:PID.changi,mo:"transit"},
+    {t:"11:30",i:"🌊",ti:"Eksplorasi Jewel Changi Airport",de:"The Wonderfall (T2) · Sky Train T2→T3 · Rain Vortex · Jembatan langit antar terminal",pr:"Gratis",tl:"Jalan kaki di Changi",or:PID.changi,de2:PID.wonderfall,mo:"walking"},
+    {t:"12:30",i:"🏨",ti:"Menuju Hotel & Titip Koper",de:"K Hotel 12, Lorong 10 Geylang. Titip bagasi di resepsionis sebelum check-in resmi.",pr:"-",tl:"MRT ~SGD 2",or:PID.jewel,de2:PID.kHotel,mo:"transit"},
+    {t:"13:00",i:"🍛",ti:"Makan Siang – Geylang Serai",de:"Nasi Padang atau Cendol khas Geylang",pr:"SGD 8–12",tl:"Jalan kaki dari hotel",or:PID.kHotel,de2:PID.geylang,mo:"walking"},
+    {t:"14:30",i:"🎢",ti:"Universal Studios Singapore",de:"Wahana Transformers, Revenge of the Mummy, dan lainnya",pr:"Tiket USS",tl:"MRT ~SGD 2.5",or:PID.geylang,de2:PID.uss,mo:"transit"},
+    {t:"19:00",i:"🥙",ti:"Makan Malam – Zam Zam",de:"Murtabak Rusa khas + sekalian beli Sabun Pyary di Mustafa",pr:"SGD 10–20",tl:"MRT ~SGD 2",or:PID.uss,de2:PID.zamzam,mo:"transit"},
+    {t:"21:00",i:"🏨",ti:"Kembali ke Hotel",de:"Istirahat malam · K Hotel 12",pr:"-",tl:"Grab ~SGD 12",or:PID.zamzam,de2:PID.kHotel,mo:"driving"},
+  ]},
+  {day:"DAY 2",label:"Jumat, 17 April 2026",city:"SG",theme:"IDEM Exhibition & Marina Bay Waterfront",hotel:"K Hotel 12 · Lorong 10 Geylang",note:"",items:[
+    {t:"07:30",i:"🍞",ti:"Sarapan Sekitar Hotel",de:"Pilihan sarapan di area Geylang Serai · Kaya Toast, Kopi-O, atau nasi lemak lokal",pr:"SGD 4–8",tl:"Jalan kaki",or:PID.kHotel,de2:PID.geylang,mo:"walking"},
+    {t:"08:30",i:"🦷",ti:"IDEM Exhibition – Marina Bay Sands",de:"Pameran Dental Internasional di Sands Expo & Convention Centre · MRT Bayfront Exit C/D",pr:"Tiket IDEM",tl:"MRT Bayfront Exit C/D",or:PID.geylang,de2:PID.mbs,mo:"transit"},
+    {t:"12:30",i:"🍽",ti:"Makan Siang – MBS Area",de:"Rasapura Masters (B2 MBS, banyak pilihan Halal) atau Hong Wan Kee Food Court (B2 MBS)",pr:"SGD 12–18",tl:"Jalan kaki dalam MBS",or:PID.mbs,de2:PID.rasapura,mo:"walking"},
+    {t:"13:30",i:"🌉",ti:"Eksplorasi Marina Bay Waterfront",de:"Merlion Park · The Helix Bridge · Gardens by the Bay · Esplanade Bridge · Marina Barrage · Opsi: sewa sepeda di sekitar MBS (~SGD 15/jam)",pr:"Gratis (sepeda: ~SGD 15)",tl:"Jalan kaki / sepeda",or:PID.merlion,de2:PID.gardensBay,mo:"walking"},
+    {t:"18:30",i:"🍢",ti:"Makan Malam – Satay by the Bay",de:"Sate Ayam & Sayap Bakar di hawker outdoor · Lanjut nonton Garden Rhapsody pukul 19:45 atau 20:45 di Supertree Grove",pr:"SGD 15–20",tl:"Jalan kaki dari Gardens by the Bay",or:PID.gardensBay,de2:PID.satay,mo:"walking"},
+    {t:"19:45",i:"🌿",ti:"Garden Rhapsody Light Show",de:"Light & music show di Supertree Grove, Gardens by the Bay · Jadwal: 19:45 & 20:45 · Gratis, datang 30 menit lebih awal untuk tempat duduk",pr:"Gratis",tl:"Jalan kaki dari Satay by the Bay",or:PID.satay,de2:PID.gardenRhapsody,mo:"walking"},
+    {t:"20:30",i:"💡",ti:"Spectra Light & Water Show – MBS",de:"Light show spektakuler di Event Plaza depan Marina Bay Sands · Jadwal: 20:00, 21:00 & 22:00 (Jum–Sab ada 3 sesi)",pr:"Gratis",tl:"Jalan kaki ke MBS",or:PID.gardensBay,de2:PID.spectra,mo:"walking"},
+    {t:"22:00",i:"🏨",ti:"Kembali ke Hotel",de:"K Hotel 12 · Lorong 10 Geylang",pr:"-",tl:"MRT/Grab ~SGD 2–15",or:PID.mbs,de2:PID.kHotel,mo:"transit"},
+  ]},
+  {day:"DAY 3",label:"Sabtu, 18 April 2026",city:"SG",theme:"City Heritage – Orchard – Little India – Bus Malam",hotel:"K Hotel 12 → Bus Malam ke KL",note:"Bereskan koper pagi-pagi dan titip di resepsionis sebelum check-out",items:[
+    {t:"06:00",i:"🌳",ti:"Fort Canning Park – Foto Pagi",de:"Spot foto viral Tree Tunnel · Wajib datang pagi agar tidak antre panjang · MRT Dhoby Ghaut Exit B, lalu jalan ~7 menit",pr:"Gratis",tl:"MRT Dhoby Ghaut Exit B",or:PID.kHotel,de2:PID.fortCanning,mo:"transit"},
+    {t:"07:00",i:"🏛",ti:"National Gallery & CHIJMES",de:"Eksterior National Gallery Singapore yang megah (bekas Mahkamah Agung) · CHIJMES – gedung gereja bersejarah kini jadi lifestyle hub",pr:"Gratis (eksterior)",tl:"Jalan kaki ~5 menit dari Fort Canning",or:PID.fortCanning,de2:PID.nationalGallery,mo:"walking"},
+    {t:"07:30",i:"☕",ti:"Sarapan – Twenty Eight Café & Kopi 1930",de:"Kafe ikonik di lantai dasar National Gallery · Menu: Kaya Toast, Mee Siam, Nasi Lemak, Western brunch",pr:"SGD 8–20",tl:"Dalam National Gallery",or:PID.nationalGallery,de2:PID.kopiCafe,mo:"walking"},
+    {t:"08:30",i:"🛍",ti:"Belanja – Bugis Street & Toko ABC",de:"Berburu oleh-oleh, cokelat impor, snack murah, dan souvenir di Toko ABC (paling murah di SG)",pr:"SGD 10–30",tl:"MRT Bugis ~SGD 1.5",or:PID.chijmes,de2:PID.bugis,mo:"transit"},
+    {t:"11:00",i:"🏬",ti:"Belanja – ION Orchard & Lucky Plaza",de:"ION Orchard (premium & mid-range brands) · Lucky Plaza (parfum The Parent Co, money changer terbaik, Minang House) · 313@Somerset (casual shopping)",pr:"Budget pribadi",tl:"MRT Orchard ~SGD 1.5",or:PID.bugis,de2:PID.ionOrchard,mo:"transit"},
+    {t:"14:00",i:"🍗",ti:"Makan Siang – Sekitar Orchard",de:"Minang House (Nasi Padang, L2 Lucky Plaza) · atau Fiie's Cafe (Ayam Goreng Viral, L6 Lucky Plaza)",pr:"SGD 7–12",tl:"Dalam Lucky Plaza",or:PID.luckyPlaza,de2:PID.minangHouse,mo:"walking"},
+    {t:"15:00",i:"🕌",ti:"Eksplorasi Little India & Haji Lane",de:"Haji Lane – lorong warna-warni penuh mural & kafe unik · Serangoon Road – atmosfer India yang kental · Mustafa Centre – belanja bumbu, cokelat & oleh-oleh (24 jam)",pr:"Gratis / budget belanja",tl:"MRT Little India ~SGD 1.5",or:PID.luckyPlaza,de2:PID.hajiLane,mo:"transit"},
+    {t:"16:00",i:"🚢",ti:"(Opsional) Singapore River Cruise",de:"Kapal tradisional bumboat menyusuri Sungai Singapore · Rute: Clarke Quay → Merlion Park → MBS · Durasi ±45 menit",pr:"~SGD 28",tl:"Grab ke Clarke Quay ~SGD 10",or:PID.hajiLane,de2:PID.riverCruise,mo:"driving"},
+    {t:"19:00",i:"🍛",ti:"Makan Malam – Sekitar Area",de:"Pilihan: Mum's Nasi Lemak · atau kembali ke area hotel untuk makan terakhir di Singapura",pr:"SGD 8–15",tl:"MRT/Grab",or:PID.mustafa,de2:PID.kHotel,mo:"transit"},
+    {t:"20:30",i:"🏨",ti:"Kembali ke Hotel – Ambil Koper",de:"Ambil koper yang dititipkan di resepsionis · Persiapkan diri untuk keberangkatan bus malam",pr:"-",tl:"Jalan kaki / Grab",or:PID.kHotel,de2:PID.kHotel,mo:"walking"},
+    {t:"21:00",i:"🚌",ti:"Menuju Terminal Bus SIN → KL",de:"Persiapkan dokumen, siapkan bantal leher & jaket · Disarankan: StarMart Express",pr:"Tiket Bus",tl:"Grab ke terminal ~SGD 15",or:PID.kHotel,de2:PID.starmart,mo:"driving"},
+    {t:"23:30",i:"🌙",ti:"Keberangkatan Bus Malam SIN → KL",de:"Estimasi tiba Kuala Lumpur 05:30 WIB (19 April) · Siapkan passport untuk crossing Woodlands/Tuas",pr:"-",tl:"Bus malam ~6 jam",or:PID.starmart,de2:PID.astarHotel,mo:"driving"},
+  ]},
+  {day:"DAY 4",label:"Minggu, 19 April 2026",city:"KL",theme:"Tiba di KL → Genting Highlands → Bukit Bintang",hotel:"Astar Hotel Bukit Bintang",note:"",items:[
+    {t:"05:30",i:"🛬",ti:"Tiba di Kuala Lumpur",de:"Tiba di terminal bus KL · Proses turun dan kumpul grup",pr:"-",tl:"Di terminal bus KL",or:null,de2:PID.astarHotel,mo:"driving"},
+    {t:"05:30",i:"🏨",ti:"Menuju & Check-in Astar Hotel",de:"Astar Hotel, Bukit Bintang · Simpan koper, bersih-bersih sebentar sebelum sarapan",pr:"-",tl:"Grab ke hotel ~RM 15",or:null,de2:PID.astarHotel,mo:"driving"},
+    {t:"07:00",i:"🥐",ti:"Sarapan – Sekitar Pavilion KL",de:"Mon Chinese Roti @ Pavilion KL (Roti Beef/Chicken Xi'an khas, antre panjang tapi worth it!) · atau MTR 1924 Restaurant (masakan India Selatan autentik, Brickfields)",pr:"RM 5–20",tl:"Jalan kaki dari hotel",or:PID.astarHotel,de2:PID.monRoti,mo:"walking"},
+    {t:"07:30",i:"🚌",ti:"Berangkat ke Genting Highlands",de:"Bus dari Bukit Bintang / Terminal Pudu menuju Genting · Awana Skyway cable car dari GPO ke puncak (~RM 10)",pr:"Bus ~RM 10 PP",tl:"Bus ~1.5 jam",or:PID.astarHotel,de2:PID.gentingGPO,mo:"transit"},
+    {t:"09:00",i:"🏔",ti:"Eksplorasi Genting Premium Outlets",de:"Brand lokal & internasional: Coach, Nike, Adidas, dll · Cuaca sejuk ~18°C, bawa jaket!",pr:"Budget belanja",tl:"Awana Skyway ~RM 10",or:PID.gentingGPO,de2:PID.skyAvenue,mo:"walking"},
+    {t:"13:30",i:"🍜",ti:"Makan Siang – SkyAvenue Genting",de:"Jom Makan Restaurant di SkyAvenue · Banyak pilihan halal di food court mall puncak Genting",pr:"RM 25–35",tl:"Dalam SkyAvenue",or:PID.skyAvenue,de2:PID.skyAvenue,mo:"walking"},
+    {t:"16:00",i:"☕",ti:"Kembali ke Bukit Bintang – Ngopi Sore",de:"Come True Cafe @ The Starhill KL – kafe estetik dengan pemandangan persimpangan Pavilion · Cocok untuk rehat sore sambil healing",pr:"RM 25–50",tl:"Bus Genting ke KL ~RM 10",or:PID.skyAvenue,de2:PID.comeTrue,mo:"driving"},
+    {t:"17:00",i:"🛍",ti:"Free Time – Bukit Bintang",de:"Jelajahi sekitar Pavilion, Fahrenheit 88, atau istirahat di hotel",pr:"-",tl:"Jalan kaki",or:PID.comeTrue,de2:PID.astarHotel,mo:"walking"},
+  ]},
+  {day:"DAY 5",label:"Senin, 20 April 2026",city:"KL",theme:"Kuliner & Belanja Bukit Bintang",hotel:"Astar Hotel Bukit Bintang",note:"",items:[
+    {t:"07:30",i:"🍳",ti:"Sarapan – Halab KL Arabic Restaurant",de:"Lamb Shakshuka, Hummus & sajian Arabic lainnya · Buka pagi hingga 05:00 WIB keesokan harinya",pr:"RM 25–40",tl:"Jalan kaki dari hotel",or:PID.astarHotel,de2:PID.halab,mo:"walking"},
+    {t:"08:30",i:"🛍",ti:"Free Time – Belanja Pagi",de:"Pavilion KL, Fahrenheit 88 · The Parent Company (parfum mini luxury) · Panda Eyes (fashion & aksesori) · Cold Storage untuk oleh-oleh cokelat & makanan Malaysia",pr:"Budget pribadi",tl:"Jalan kaki",or:PID.halab,de2:PID.parentCoKL,mo:"walking"},
+    {t:"13:00",i:"🍚",ti:"Makan Siang – Nasi Ayam Hainan Chee Meng",de:"Nasi Ayam Hainan legendaris Bukit Bintang · Siap antre karena selalu penuh!",pr:"RM 18–25",tl:"Jalan kaki sekitar BB",or:PID.parentCoKL,de2:PID.cheeMeng,mo:"walking"},
+    {t:"15:00",i:"🏬",ti:"Free Time – Lot 10 & Sekitarnya",de:"Lot 10 (J's Gate Dining lantai 4 untuk Torigen Ramen & kuliner Asia) · Sungei Wang Plaza (belanja murah) · Central Market untuk kerajinan & batik",pr:"Budget pribadi",tl:"Jalan kaki",or:PID.cheeMeng,de2:PID.torigen,mo:"walking"},
+    {t:"19:00",i:"☕",ti:"Makan Malam & Ngopi – Oriental Kopi",de:"Egg Tart, Polo Bun, & menu kopi khas Oriental Kopi di Pavilion KL · Wajib dicoba sebelum pulang!",pr:"RM 20–30",tl:"Jalan kaki ke Pavilion",or:PID.torigen,de2:PID.orientalKopi,mo:"walking"},
+    {t:"20:00",i:"🌙",ti:"Free Time – Malam Terakhir di KL",de:"Keliling malam Bukit Bintang · Damascus (Kebab Viral) · 13DE MARZO (kopi aesthetic 🐻) · Atau sekadar bersantai di sekitar hotel",pr:"-",tl:"Jalan kaki",or:PID.orientalKopi,de2:PID.damascus,mo:"walking"},
+  ]},
+  {day:"DAY 6",label:"Selasa, 21 April 2026",city:"KL",theme:"Kepulangan – KLIA2 → Makassar",hotel:"Check-out Astar Hotel",note:"Check-out hotel dan siapkan seluruh bagasi sebelum pukul 07:30",items:[
+    {t:"07:30",i:"🏨",ti:"Check-out Hotel & Bereskan Bagasi",de:"Pastikan semua barang, passport, & tiket sudah siap. Koordinasi dengan seluruh anggota grup.",pr:"-",tl:"Di hotel",or:null,de2:PID.astarHotel,mo:"driving"},
+    {t:"08:00",i:"🍳",ti:"(Opsional) Sarapan Terakhir di KL",de:"Sarapan cepat di sekitar Bukit Bintang · atau langsung sarapan di Bandara KLIA2 (banyak pilihan di Gateway@KLIA2)",pr:"RM 10–25",tl:"Jalan kaki / Grab",or:PID.astarHotel,de2:PID.orientalKopi,mo:"walking"},
+    {t:"08:30",i:"🚗",ti:"Menuju KLIA2 – Terminal Keberangkatan",de:"Grab atau KLIA Ekspres dari KL Sentral · Estimasi perjalanan: Grab ~45–60 menit (RM 60–80) · KLIA Ekspres ~28 menit (RM 55)",pr:"~RM 55–80",tl:"Grab / KLIA Ekspres",or:PID.astarHotel,de2:PID.klia2,mo:"driving"},
+    {t:"10:00",i:"🛄",ti:"Check-in & Setor Bagasi di KLIA2",de:"Lakukan check-in di konter · Setor bagasi & lakukan pemeriksaan keamanan · Siapkan boarding pass & passport untuk imigrasi Malaysia",pr:"-",tl:"Di dalam KLIA2",or:null,de2:PID.klia2,mo:"transit"},
+    {t:"10:30",i:"🛍",ti:"Free Time – Gateway@KLIA2",de:"Jelajahi pusat perbelanjaan Gateway@KLIA2 · Belanja oleh-oleh terakhir, makanan, atau sekadar bersantai sambil menunggu boarding",pr:"Budget pribadi",tl:"Di dalam bandara",or:null,de2:PID.klia2,mo:"transit"},
+    {t:"14:00",i:"✈️",ti:"Penerbangan KL → Makassar (MKS)",de:"Boarding & penerbangan menuju Bandara Sultan Hasanuddin, Makassar. Sampai jumpa di perjalanan berikutnya! 🎉",pr:"Tiket pesawat",tl:"Penerbangan ke Makassar",or:PID.klia2,de2:PID.hasanuddin,mo:"transit"},
+  ]},
+];
+
+const KULIN_SG = [
+  {cat:"🍛 Makan Berat & Hawker",items:[
+    {n:"Maxwell Food Centre",m:"Tian Tian Chicken Rice, Laksa & Rojak hawker legendaris",p:"SGD 3–8",no:"Rating 4.4 ⭐ · Dekat Chinatown",id:PID.maxwell},
+    {n:"Lau Pa Sat",m:"Satay malam, Seafood & semua hawker lokal",p:"SGD 5–15",no:"Buka 24 Jam · Bangunan bersejarah",id:PID.lauPaSat},
+    {n:"Geylang Serai Market",m:"Nasi Padang, Cendol & masakan Melayu",p:"SGD 8–12",no:"Hawker favorit lokal · dekat hotel",id:PID.geylang},
+    {n:"Rasapura Masters (MBS)",m:"Food Court halal di dalam MBS · 5 stall Michelin",p:"SGD 12–18",no:"Logo Halal certified",id:PID.rasapura},
+    {n:"Satay by the Bay",m:"Sate Ayam & Sayap Bakar outdoor",p:"SGD 15–20",no:"Suasana pantai · dekat Gardens by the Bay",id:PID.satay},
+    {n:"Fiie's Cafe",m:"Ayam Goreng Viral · L6 Lucky Plaza Orchard",p:"SGD 7–10",no:"Murah, enak & porsi pas",id:PID.fiies},
+    {n:"Minang House",m:"Nasi Padang autentik Indonesia · L2 Lucky Plaza",p:"SGD 10–15",no:"Rating 4.4 ⭐ · favorit diaspora Indo",id:PID.minangHouse},
+  ]},
+  {cat:"☕ Kopi & Sarapan",items:[
+    {n:"Ya Kun Kaya Toast (The Rail Mall)",m:"Kaya Toast, Soft-Boiled Eggs & Nanyang Kopi",p:"SGD 4–8",no:"Ikon sarapan Singapore sejak 1944",id:PID.yaKun},
+    {n:"Twenty Eight Café & Kopi 1930",m:"Kaya Toast, Mee Siam, brunch Western · dalam National Gallery",p:"SGD 8–20",no:"Rating 4.1 ⭐ · view MBS dari jendela",id:PID.kopiCafe},
+    {n:"Sinar Pagi Nasi Padang",m:"Rendang Daging & Ayam Bakar",p:"SGD 10–13",no:"Michelin Recommended 🌟",id:PID.geylang},
+  ]},
+  {cat:"🥙 Murtabak & Sup",items:[
+    {n:"Singapore Zam Zam",m:"Murtabak Rusa/Sapi & Nasi Briyani",p:"SGD 10–15",no:"Legendaris sejak 1908 · North Bridge Rd",id:PID.zamzam},
+    {n:"Deen Biasa",m:"Soup Tulang Merah",p:"SGD 10–15",no:"Kuliner malam ikonik, rempah kuat",id:null},
+    {n:"Hjh Maimunah (Jln Pisang)",m:"Ayam Bakar & Lemak Siput Sedut",p:"SGD 10–15",no:"Warung legendaris Kampong Glam",id:null},
+    {n:"Encik Tan (Mall)",m:"Wanton Mee Halal & Hainanese Curry Rice",p:"SGD 6–9",no:"Favorit lokal, tersebar di banyak mall",id:null},
+  ]},
+];
+
+const KULIN_KL = [
+  {cat:"🍚 Makan Berat",items:[
+    {n:"Nasi Ayam Hainan Chee Meng",m:"Nasi Ayam Hainan legendaris Bukit Bintang",p:"RM 18–25",no:"Rating 4.3 ⭐ · Selalu antre!",id:PID.cheeMeng},
+    {n:"Halab KL Arabic Restaurant",m:"Lamb Shakshuka, Hummus & Shawarma",p:"RM 25–40",no:"Rating 4.6 ⭐ · Buka hingga 05:00 pagi",id:PID.halab},
+    {n:"Damascus Bukit Bintang",m:"Kebab Viral & Shawarma Arabi",p:"RM 15–25",no:"Rating 4.4 ⭐ · Buka 24 jam",id:PID.damascus},
+    {n:"Nasi Kandar Pelita KLCC",m:"Nasi Kandar & Roti Canai",p:"RM 12–20",no:"Buka 24 Jam · Dekat KLCC",id:"ChIJU9fzNtY3zDERhISIlfr5aqE"},
+    {n:"33 Food Court",m:"Prasmanan Nasi Kunyit & lauk pauk lokal",p:"RM 10–18",no:"Tersembunyi & murah · favorit pekerja lokal",id:"ChIJnziOkSs2zDERQMCoWcJJfjA"},
+    {n:"Warong Che Senah",m:"Ikan Bakar, Sotong Bakar & Asam Pedas",p:"RM 15–30",no:"View KLCC! Buka sore hingga dini hari",id:"ChIJ5fjEvChIzDERI_wH2HS6Qrc"},
+  ]},
+  {cat:"🍜 Mie & Asian",items:[
+    {n:"TORIGEN Chicken Ramen",m:"Chicken Ramen Halal · Lot 10 J's Gate L4",p:"RM 20–35",no:"Rating 4.3 ⭐ · Top 5 ramen Halal KL",id:PID.torigen},
+    {n:"Shin Jjajang · Budae Jjigae",m:"Jajangmyeon & Korean Army Stew",p:"RM 25–45",no:"Rating 4.8 ⭐ · NU Sentral Mall",id:"ChIJ2UyajMtJzDER_l6il3lsRVA"},
+    {n:"Empire Sushi KL Sentral",m:"Sushi Kaiten & Japanese Set",p:"RM 15–30",no:"Di KL Sentral · mudah akses MRT",id:"ChIJXfApWzxJzDERXpnMmStqCw0"},
+  ]},
+  {cat:"🍔 Western & Burger",items:[
+    {n:"Shake Shack",m:"ShackBurger & Cheese Fries",p:"RM 25–45",no:"Rating 4.6 ⭐ · Pavilion L1",id:"ChIJ-bqVOA03zDERpfJP-Y8dbV0"},
+    {n:"Five Guys",m:"Custom Burger & Cajun Fries (topping bebas!)",p:"RM 30–55",no:"Rating 4.2 ⭐ · Pavilion",id:"ChIJJ11oRts3zDER5vWOTjLm9WM"},
+    {n:"Hot Bird",m:"Chicken Tenders & Spicy Burger",p:"RM 20–40",no:"Rating 4.8 ⭐ · Viral, harus dicoba!",id:"ChIJvaGtCJ5JzDERxkq1vMsMcgQ"},
+  ]},
+  {cat:"☕ Kopi & Minuman",items:[
+    {n:"Oriental Kopi – Pavilion",m:"Egg Tart, Polo Bun & Signature Kopi",p:"RM 20–30",no:"Rating 4.4 ⭐ · Wajib sebelum pulang!",id:PID.orientalKopi},
+    {n:"CHAGEE Pavilion KL",m:"Peach Oolong, Jasmine Lemon Tea",p:"RM 15–25",no:"Rating 4.6 ⭐ · Viral TikTok 🍵",id:"ChIJ3yj0Htk3zDER3IcLuE5qRBw"},
+    {n:"13DE MARZO – The Bear Café",m:"Rose Petal Latte · Free Bear Charm 🐻",p:"RM 20–35",no:"Rating 4.0 ⭐ · Sangat Instagrammable!",id:"ChIJcTn-cQA3zDERzVfNCTTRdI8"},
+    {n:"Come True Cafe – The Starhill",m:"Kopi sore & pasta · pemandangan Pavilion KL",p:"RM 25–50",no:"Rating 3.9 ⭐ · Healing sore hari",id:PID.comeTrue},
+  ]},
+  {cat:"🍩 Snack & Sarapan",items:[
+    {n:"Mon Chinese Roti – Pavilion",m:"Roti Beef & Roti Chicken gaya Xi'an",p:"RM 5–7",no:"Rating 4.2 ⭐ · Harga paling murah di Pavilion!",id:PID.monRoti},
+    {n:"Gula Camca @ SAS",m:"Kuih tradisional & dessert lokal",p:"RM 15–25",no:"View Bangunan Sultan Abdul Samad 🏛",id:"ChIJHXJkLwBJzDERtt7Gn3A7gZk"},
+  ]},
+  {cat:"🍦 Dessert & Es Krim",items:[
+    {n:"32 Parfait – Lot 10",m:"Es krim 32cm tinggi · Parfait Signature",p:"RM 17",no:"Viral · worth it buat foto 📸",id:"ChIJLQnE-oE3zDER8m6zRVNnJ8I"},
+    {n:"Rizz Quesillo – Changkat BB",m:"Caramel Custard Pudding Venezuela",p:"RM 20–30",no:"Rating 4.6 ⭐ · Buka sore–tengah malam",id:"ChIJb9c-vjQ3zDERRO1gZkhXU_8"},
+  ]},
+  {cat:"🌆 Spot Makan dengan View Cantik",items:[
+    {n:"Heli Lounge Bar",m:"Rooftop bar · View KL Skyline 360°",p:"RM 100 (2 drinks incl.)",no:"Sunset terbaik! Rating 4.1 ⭐",id:"ChIJXTlxKys2zDERpbkAcBpAmLE"},
+    {n:"Blue at EQ – Level 51",m:"Rooftop bar · View Twin Towers & Merdeka 118",p:"RM 50–120",no:"Rating 3.7 ⭐ · Dress code berlaku",id:"ChIJCUfeaw03zDERVEY6Ih9qSiw"},
+    {n:"Warong Che Senah (Malam)",m:"Food court outdoor · View KLCC dari Kampung Baru",p:"RM 15–30",no:"Gratis masuk · bayar makanan saja 🌃",id:"ChIJ5fjEvChIzDERI_wH2HS6Qrc"},
+  ]},
+];
+
+const SHOPS_SG = [
+  {n:"ABC Bargain Centre",a:"Bugis Street",id:"ChIJKxEqWboZ2jERSSzcy0OLxgk",d:"Toko diskon impor legendaris dekat Bugis Street · paling ramai pengunjung Indonesia",tg:"🍫 Makanan & Snack",items:[
+    {n:"Cokelat impor (Ferrero, Toblerone, Kinder)",p:"SGD 5–20",s:true},
+    {n:"Snack & biskuit Asia & Eropa",p:"SGD 2–10",s:true},
+    {n:"Sabun Pyary & produk India",p:"SGD 3–8",s:true},
+    {n:"Minyak wangi murah",p:"SGD 5–15",s:false},
+  ]},
+  {n:"Mustafa Centre",a:"Little India – Buka 24 Jam",id:PID.mustafa,d:"Department store ikonik 24 jam di Little India · satu atap bisa beli hampir semua oleh-oleh",tg:"🏬 Serba Ada 24 Jam",items:[
+    {n:"Kari & bumbu masak India autentik",p:"SGD 3–10",s:true},
+    {n:"Cokelat & makanan ringan impor murah",p:"SGD 5–25",s:true},
+    {n:"Sabun Pyary original",p:"SGD 4–8",s:true},
+    {n:"Elektronik & aksesoris hp",p:"SGD 10–50",s:false},
+    {n:"Jam tangan murah",p:"SGD 15–80",s:false},
+  ]},
+  {n:"Bugis Street",a:"Bugis",id:PID.bugis,d:"Pasar belanja indoor terbesar · fashion, aksesori & souvenir harga budget",tg:"👗 Fashion & Souvenir",items:[
+    {n:"Kaos & baju Singapore murah",p:"SGD 5–15",s:true},
+    {n:"Magnet kulkas & souvenir SG",p:"SGD 2–8",s:true},
+    {n:"Aksesoris & perhiasan imitasi",p:"SGD 3–15",s:false},
+    {n:"Tas & dompet lokal",p:"SGD 10–30",s:false},
+  ]},
+  {n:"Lucky Plaza",a:"Orchard Road",id:PID.luckyPlaza,d:"Mall budget-friendly di jantung Orchard Road · money changer kurs terbaik di SG",tg:"💎 Parfum & Belanja",items:[
+    {n:"Parfum mini luxury (The Parent Co)",p:"SGD 15–50",s:true},
+    {n:"Money changer kurs terbaik Orchard",p:"-",s:true},
+    {n:"Tas & koper branded murah",p:"SGD 30–150",s:false},
+  ]},
+  {n:"The Parent Company SG",a:"Clarke Quay / Lucky Plaza",id:PID.parentCoSG,d:"Toko parfum mini luxury terlengkap · semua brand dunia dalam versi travel size",tg:"🌹 Parfum Mini Luxury",items:[
+    {n:"Parfum mini Dior, Chanel, YSL, Gucci",p:"SGD 15–60",s:true},
+    {n:"Travel set parfum luxury",p:"SGD 25–80",s:true},
+    {n:"Miniature charm bag Dior & Hermès",p:"SGD 3–37",s:true},
+    {n:"Skincare & kosmetik luxury mini",p:"SGD 20–50",s:false},
+  ]},
+  {n:"Chinatown Street Market",a:"Chinatown",id:PID.chinatown,d:"Pasar jalanan ikonik · souvenir, makanan kering & budaya khas Singapura",tg:"🏮 Souvenir & Oleh-oleh",items:[
+    {n:"Kerupuk udang & seafood kering",p:"SGD 5–15",s:true},
+    {n:"Souvenir & magnet Singapore",p:"SGD 2–10",s:true},
+    {n:"Teh & kopi Singapore kemasan",p:"SGD 5–20",s:true},
+    {n:"Batik & kain motif lokal",p:"SGD 10–40",s:false},
+  ]},
+];
+
+const SHOPS_KL = [
+  {n:"Cold Storage – Sungei Wang / KLCC",a:"Bukit Bintang / KLCC",id:PID.coldStorageKLCC,d:"Supermarket premium terlengkap untuk oleh-oleh makanan & minuman khas Malaysia",tg:"🍫 Supermarket Premium",items:[
+    {n:"Cokelat Malaysia (Beryl's, Vochelle, Kit Kat lokal)",p:"RM 10–50",s:true},
+    {n:"Kopi Malaysia (Old Town, Aik Cheong)",p:"RM 8–25",s:true},
+    {n:"Milo Malaysia (rasa beda dari Indonesia!)",p:"RM 10–25",s:true},
+    {n:"Keripik & snack lokal Malaysia",p:"RM 5–20",s:true},
+    {n:"Sambal & bumbu masak Malaysia",p:"RM 8–20",s:true},
+    {n:"Durian snack & produk turunan durian",p:"RM 15–40",s:false},
+  ]},
+  {n:"The Parent Company KL",a:"Bukit Bintang · Ansa Hotel",id:PID.parentCoKL,d:"Rating 4.9 ⭐ – Toko parfum mini luxury terbaik di KL! Koleksi lebih lengkap dari SG",tg:"🌹 Parfum Mini Luxury",items:[
+    {n:"Parfum mini Dior, Chanel, YSL, Hermès",p:"RM 50–200",s:true},
+    {n:"Travel set parfum luxury berbagai brand",p:"RM 80–250",s:true},
+    {n:"Miniature charm bag Dior & LV",p:"RM 15–100",s:true},
+    {n:"Skincare luxury versi travel size",p:"RM 60–180",s:false},
+  ]},
+  {n:"Panda Eyes",a:"Bukit Bintang Road",id:PID.pandaEyes,d:"Fashion lokal, aksesori & tas · buka hingga 01:30 dini hari – cocok belanja malam!",tg:"👗 Fashion & Aksesori",items:[
+    {n:"Tas & dompet trendi lokal",p:"RM 20–80",s:true},
+    {n:"Baju & kemeja formal & kasual",p:"RM 25–100",s:true},
+    {n:"Aksesori & perhiasan imitasi",p:"RM 10–50",s:false},
+  ]},
+  {n:"Central Market (Pasar Seni)",a:"Central KL · Dekat Masjid Jamek",id:PID.centralMarket,d:"Pasar seni heritage – seni, kerajinan & souvenir Malaysia terlengkap dalam satu atap",tg:"🏮 Seni & Kerajinan",items:[
+    {n:"Batik Malaysia (kain & baju jadi)",p:"RM 30–150",s:true},
+    {n:"Pewter Royal Selangor asli Malaysia",p:"RM 30–500",s:true},
+    {n:"Makanan & minuman lokal kering",p:"RM 10–40",s:true},
+    {n:"Ukiran & kerajinan tangan tradisional",p:"RM 15–100",s:false},
+  ]},
+  {n:"Haniffa Department Store",a:"Masjid India, KL",id:PID.haniffa,d:"Department store Masjid India · pilihan tekstil & busana Muslim terlengkap di KL",tg:"🧵 Tekstil & Fashion",items:[
+    {n:"Kain tekstil & baju kurung murah",p:"RM 20–100",s:true},
+    {n:"Telekung & mukena Malaysia",p:"RM 30–80",s:true},
+    {n:"Parfum oud & Arab murah",p:"RM 20–80",s:true},
+    {n:"Perlengkapan dapur & rumah tangga",p:"RM 10–50",s:false},
+  ]},
+];
+
+const TIPS = [
+  {i:"💳",t:"Transportasi SG",d:"Gunakan Visa/Mastercard Contactless untuk tap MRT & bus. Lebih praktis dari beli tiket satuan."},
+  {i:"📱",t:"Transportasi KL",d:"Gunakan Grab untuk seluruh perjalanan kelompok. Pesan bersama agar lebih hemat."},
+  {i:"✈️",t:"Check-in Scoot",d:"Lakukan check-in online sebelum berangkat. Kumpul di Bandara Hasanuddin paling lambat 05:00 WITA."},
+  {i:"🌊",t:"Jewel & Changi",d:"The Wonderfall ada di T2. Naik Sky Train gratis dari T3. Garden Rhapsody show di Supertrees pukul 19:45 & 20:45."},
+  {i:"⚠️",t:"Day 3 – Koper",d:"Bereskan koper pagi sebelum keluar dan titip di resepsionis K Hotel 12. Ambil malam sebelum ke terminal bus."},
+  {i:"🛍",t:"Tips Belanja SG",d:"ABC & Mustafa untuk cokelat termurah. Lucky Plaza untuk money changer & parfum. Chinatown untuk souvenir."},
+  {i:"🍫",t:"Tips Belanja KL",d:"Cold Storage untuk cokelat premium Malaysia. Central Market untuk batik & kerajinan. The Parent Company KL paling lengkap."},
+  {i:"🌙",t:"Bus Malam SIN→KL",d:"Berangkat 23:30 dari SG. Siapkan passport untuk crossing perbatasan. Bawa bantal leher & jaket."},
+  {i:"🏔",t:"Genting Skyway",d:"Awana Skyway tiket ~RM 10. Suhu puncak ±18°C – wajib bawa jaket! Pemandangan pegunungan sangat indah."},
+  {i:"🚌",t:"KLIA2 – Kepulangan",d:"Gunakan Grab (~RM 60–80) atau KLIA Ekspres dari KL Sentral (~RM 55, 28 menit). Tiba di bandara minimal 2.5 jam sebelum terbang."},
+];
+
+const MEMBERS = ["Andi","Rina","Budi","Sari","Doni","Kamu"];
+const AVATARS = {Andi:"#1a327a",Rina:"#1a5e8a",Budi:"#2563a4",Sari:"#1a6678",Doni:"#1e4f8a",Kamu:"#1a327a"};
+
+// ── STATE ──────────────────────────────────────────────────
+let currentTab = "itinerary";
+let activeDay = 0;
+let kulinCity = "sg";
+let shopCity = "sg";
+let chatSender = "Kamu";
+let messages = [
+  {id:1,sender:"Andi",text:"Hei semua! Kumpul di Bandara Hasanuddin paling lambat jam 05:00 WITA ya! ✈️",time:"04:00"},
+  {id:2,sender:"Rina",text:"Siap! Udah packing dari kemarin 🧳",time:"04:15"},
+  {id:3,sender:"Budi",text:"Jangan lupa beli cokelat di ABC Bugis & Mustafa ya!",time:"04:20"},
+  {id:4,sender:"Kamu",text:"Oke! Adaptor colokan & power bank jangan ketinggalan 🔌",time:"04:30"},
+  {id:5,sender:"Sari",text:"Passport + boarding pass Scoot udah siap semua? ✅",time:"04:45"},
+  {id:6,sender:"Doni",text:"Gas! Kita beli parfum di The Parent Company juga ya 🌹",time:"05:00"},
+];
+let currFrom = "SGD", currTo = "IDR", currAmount = "100";
+let liveRates = {SGD:11850,MYR:3540,USD:16200};
+
+// ── TAB SWITCHING ──────────────────────────────────────────
+function showTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll(".tab").forEach((el,i) => {
+    const tabs = ["itinerary","kuliner","shopping","currency","chat","tips"];
+    el.classList.toggle("active", tabs[i] === tab);
+  });
+  document.querySelectorAll("[id^='tab-']").forEach(el => el.style.display="none");
+  document.getElementById("tab-"+tab).style.display="";
+  render(tab);
+}
+
+// ── RENDERERS ──────────────────────────────────────────────
+function render(tab) {
+  if (tab==="itinerary") renderItinerary();
+  if (tab==="kuliner") renderKuliner();
+  if (tab==="shopping") renderShopping();
+  if (tab==="currency") renderCurrency();
+  if (tab==="chat") renderChat();
+  if (tab==="tips") renderTips();
+}
+
+function renderItinerary() {
+  const day = ITIN[activeDay];
+  const isSG = day.city === "SG";
+  let pills = ITIN.map((d,i) => {
+    const act = i===activeDay ? (d.city==="SG"?"asg":"akl") : "";
+    return `<div class="dp ${act}" onclick="setDay(${i})"><div class="dp-n">${d.day.replace("DAY ","D")}</div><div class="dp-l">${d.city}</div></div>`;
+  }).join("");
+
+  let flightCard = "";
+  if (activeDay===0) flightCard = `<div class="fc"><div class="fc-r"><div class="fc-city">UPG</div><div class="fc-arr">✈ ─────────</div><div class="fc-city">SIN</div></div><div class="fc-m"><div class="fc-mi">Maskapai <b>Scoot</b></div><div class="fc-mi">Berangkat <b>07:30 WITA</b></div><div class="fc-mi">Tiba <b>10:30 SGT</b></div></div></div>`;
+  if (activeDay===5) flightCard = `<div class="fc"><div class="fc-r"><div class="fc-city">KUL</div><div class="fc-arr">✈ ─────────</div><div class="fc-city">MKS</div></div><div class="fc-m"><div class="fc-mi">Terminal <b>KLIA2</b></div><div class="fc-mi">Boarding <b>~13:30</b></div><div class="fc-mi">Tujuan <b>Makassar</b></div></div></div>`;
+
+  const noteBox = day.note ? `<div class="nbox">⚠️ ${day.note}</div>` : "";
+  const badgeCls = activeDay===0?"id":activeDay===5?"kl":isSG?"sg":"kl";
+  const badgeTxt = activeDay===0?"🇮🇩 MAKASSAR → 🇸🇬 SINGAPURA":activeDay===5?"🇲🇾 KUALA LUMPUR → 🇮🇩 MAKASSAR":isSG?"🇸🇬 SINGAPURA":"🇲🇾 KUALA LUMPUR";
+
+  let timeline = day.items.map((item,i) => {
+    const isLast = i===day.items.length-1;
+    const prTag = item.pr!=="-" ? `<span class="tag-p">💰 ${item.pr}</span>` : "";
+    const nav = navPill(item.or, item.de2, item.mo, item.tl);
+    return `<div class="ti${isLast?" last":""}"><div class="tl-t">${item.t}</div><div class="td-c"><div class="td">${item.i}</div></div><div class="tb"><div class="t-ti">${item.ti}</div><div class="t-de">${item.de}</div><div class="t-tg">${prTag}${nav}</div></div></div>`;
+  }).join("");
+
+  document.getElementById("tab-itinerary").innerHTML = `
+    <div class="day-pills">${pills}</div>
+    <div class="legend">
+      <span class="np nw" style="pointer-events:none">🚶 Jalan Kaki</span>
+      <span class="np nt" style="pointer-events:none">🚇 MRT / Bus</span>
+      <span class="np nd" style="pointer-events:none">🚗 Grab / Bus</span>
+    </div>
+    ${flightCard}${noteBox}
+    <div class="cbadge ${badgeCls}">${badgeTxt}</div>
+    <div class="ih"><div class="ih-t">${day.label} · ${day.theme}</div><div class="ih-h">🏨 ${day.hotel}</div></div>
+    <div class="tl">${timeline}</div>`;
+}
+
+function setDay(i) { activeDay=i; renderItinerary(); }
+
+function renderKuliner() {
+  const data = kulinCity==="sg" ? KULIN_SG : KULIN_KL;
+  const sgN = KULIN_SG.reduce((a,c)=>a+c.items.length,0);
+  const klN = KULIN_KL.reduce((a,c)=>a+c.items.length,0);
+  let cats = data.map(cat => {
+    let items = cat.items.map(f => `<div class="fc2"><div class="fn">${f.n}</div><div class="fm">${f.m}</div><div class="ff"><div style="display:flex;gap:7px;align-items:center"><div class="fp">${f.p}</div>${placeBtn(f.id)}</div><div class="fno">${f.no}</div></div></div>`).join("");
+    return `<div class="ch">${cat.cat}</div>${items}`;
+  }).join("");
+  document.getElementById("tab-kuliner").innerHTML = `
+    <div class="dtabs">
+      <div class="dtab ${kulinCity==="sg"?"asg":""}" onclick="setKulin('sg')"><div class="dt-n">🇸🇬 Singapura</div><div class="dt-s">${sgN} tempat kuliner</div></div>
+      <div class="dtab ${kulinCity==="kl"?"akl":""}" onclick="setKulin('kl')"><div class="dt-n">🇲🇾 Kuala Lumpur</div><div class="dt-s">${klN} tempat kuliner</div></div>
+    </div>${cats}`;
+}
+function setKulin(c) { kulinCity=c; renderKuliner(); }
+
+function renderShopping() {
+  const shops = shopCity==="sg" ? SHOPS_SG : SHOPS_KL;
+  let cards = shops.map(s => {
+    let items = s.items.map(it => `<div class="ir"><div class="is">${it.s?"⭐":"·"}</div><div class="in">${it.n}${it.s?'<span class="sb">WAJIB</span>':""}</div><div class="ip">${it.p}</div></div>`).join("");
+    return `<div class="sc"><div class="sh"><div><div class="sn">${s.n}</div><div class="sar">📍 ${s.a} ${placeBtn(s.id)}</div></div><span class="stag">${s.tg}</span></div><div class="sd">${s.d}</div><div class="sdiv">Rekomendasi Beli</div>${items}</div>`;
+  }).join("");
+  document.getElementById("tab-shopping").innerHTML = `
+    <div class="dtabs">
+      <div class="dtab ${shopCity==="sg"?"asg":""}" onclick="setShop('sg')"><div class="dt-n">🇸🇬 Singapura</div><div class="dt-s">${SHOPS_SG.length} toko belanja</div></div>
+      <div class="dtab ${shopCity==="kl"?"akl":""}" onclick="setShop('kl')"><div class="dt-n">🇲🇾 Kuala Lumpur</div><div class="dt-s">${SHOPS_KL.length} toko belanja</div></div>
+    </div>
+    <div class="ibar"><span>⭐ = Wajib Beli</span><span style="color:var(--border2)">|</span><span>Harga per orang / per item</span></div>
+    ${cards}`;
+}
+function setShop(c) { shopCity=c; renderShopping(); }
+
+function renderCurrency() {
+  const QUICK = {IDR:[50000,100000,200000,500000],SGD:[1,5,10,50],MYR:[5,10,20,50],USD:[1,5,10,50]};
+  const flags = {IDR:"🇮🇩",SGD:"🇸🇬",MYR:"🇲🇾",USD:"🇺🇸"};
+  const CURR = ["IDR","SGD","MYR","USD"];
+  const opts = CURR.map(c=>`<option value="${c}" ${c===currFrom?"selected":""}>${flags[c]} ${c}</option>`).join("");
+  const opts2 = CURR.map(c=>`<option value="${c}" ${c===currTo?"selected":""}>${flags[c]} ${c}</option>`).join("");
+  const toIDR = (c,v) => c==="IDR"?v:v*(liveRates[c]||1);
+  const fromIDR = (c,v) => c==="IDR"?v:v/(liveRates[c]||1);
+  const result = fromIDR(currTo, toIDR(currFrom, parseFloat(currAmount)||0));
+  function fmt(n,c) { return c==="IDR"?"Rp "+Math.round(n).toLocaleString("id-ID"):c+" "+(n<100?n.toFixed(2):Math.round(n).toLocaleString("id-ID")); }
+  const qa = (QUICK[currFrom]||[]).map(q=>`<button class="qb" onclick="setAmount('${q}')">${currFrom==="IDR"?"Rp"+q.toLocaleString("id-ID"):q+" "+currFrom}</button>`).join("");
+  const rates = ["SGD","MYR","USD"].map(c=>`<div class="rb"><div class="rv">Rp ${liveRates[c]?.toLocaleString("id-ID")}</div><div class="rl">${flags[c]} 1 ${c}</div></div>`).join("");
+  document.getElementById("tab-currency").innerHTML = `
+    <div class="cc">
+      <div class="cct">💱 Konversi Mata Uang</div>
+      <div class="ccl">Dari</div>
+      <div class="ccr"><select class="ccs" onchange="setCurrFrom(this.value)">${opts}</select><input class="cci" type="number" value="${currAmount}" oninput="setCurrAmt(this.value)" min="0"></div>
+      <div class="qa">${qa}</div>
+      <div style="display:flex;justify-content:center;margin:10px 0"><button class="swp" onclick="swapCurr()">⇅</button></div>
+      <div class="ccl">Ke</div>
+      <div class="ccr"><select class="ccs" onchange="setCurrTo(this.value)">${opts2}</select><div style="flex:1"></div></div>
+      <div class="cres"><div class="crv">${fmt(result,currTo)}</div><div class="crl">${fmt(parseFloat(currAmount)||0,currFrom)} = ${fmt(result,currTo)}</div></div>
+      <div class="rsrc" id="rateTime">Kurs referensi · Bukan untuk transaksi resmi</div>
+    </div>
+    <div class="cc">
+      <div class="cct">📊 Kurs Referensi ke IDR</div>
+      <div class="crates">${rates}</div>
+      <div class="rsrc" id="rateTime2">Kurs referensi</div>
+    </div>`;
+  fetchRates();
+}
+function setCurrFrom(v){currFrom=v;renderCurrency();}
+function setCurrTo(v){currTo=v;renderCurrency();}
+function setCurrAmt(v){currAmount=v;renderCurrency();}
+function setAmount(v){currAmount=v;renderCurrency();}
+function swapCurr(){const t=currFrom;currFrom=currTo;currTo=t;renderCurrency();}
+
+let ratesFetched = false;
+function fetchRates() {
+  if (ratesFetched) return;
+  fetch("https://api.exchangerate-api.com/v4/latest/IDR")
+    .then(r=>r.json()).then(data=>{
+      const r=data.rates;
+      liveRates={SGD:Math.round(1/r.SGD),MYR:Math.round(1/r.MYR),USD:Math.round(1/r.USD)};
+      ratesFetched=true;
+      if(currentTab==="currency") renderCurrency();
+      document.querySelectorAll("#rateTime,#rateTime2").forEach(el=>{ if(el) el.textContent="Kurs live ✓ · Bukan untuk transaksi resmi"; });
+    }).catch(()=>{});
+}
+
+function renderChat() {
+  let memberBar = MEMBERS.map(m=>`<div class="cm ${chatSender===m?"act":""}" onclick="setSender('${m}')"><div class="cav" style="background:${AVATARS[m]}">${m[0]}</div><div class="cmn">${m==="Kamu"?"Saya":m}</div></div>`).join("");
+  let msgs = messages.map(c=>{
+    const isMe = c.sender==="Kamu";
+    const cls = isMe?"msg mine":"msg";
+    const av = !isMe?`<div class="cavs" style="background:${AVATARS[c.sender]||"#1a327a"}">${c.sender[0]}</div>`:"";
+    const nm = !isMe?`<div class="bn" style="color:${AVATARS[c.sender]}">${c.sender}</div>`:"";
+    return `<div class="${cls}">${av}<div class="bbl">${nm}<div class="bt">${c.text}</div><div class="btm">${c.time}</div></div></div>`;
+  }).join("");
+  const opts = MEMBERS.map(m=>`<option value="${m}" ${m===chatSender?"selected":""}>${m==="Kamu"?"✦ Kamu (saya)":m}</option>`).join("");
+  document.getElementById("tab-chat").innerHTML = `
+    <div class="cw">
+      <select class="csel" onchange="setSender(this.value)">${opts}</select>
+      <div class="cmbar">${memberBar}</div>
+      <div class="msgs" id="msgBox">${msgs}</div>
+      <div class="ci">
+        <input class="cinp" id="msgInput" placeholder="Pesan sebagai ${chatSender}…" onkeydown="if(event.key==='Enter')sendMsg()">
+        <button class="csend" onclick="sendMsg()">➤</button>
+      </div>
+    </div>`;
+  const box = document.getElementById("msgBox");
+  if(box) box.scrollTop = box.scrollHeight;
+}
+function setSender(s){chatSender=s;renderChat();}
+function sendMsg(){
+  const inp=document.getElementById("msgInput");
+  if(!inp||!inp.value.trim()) return;
+  const now=new Date();
+  const time=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
+  messages.push({id:Date.now(),sender:chatSender,text:inp.value.trim(),time});
+  renderChat();
+}
+
+function renderTips() {
+  const html = TIPS.map(t=>`<div class="tip"><div class="ti-i">${t.i}</div><div><div class="ti-t">${t.t}</div><div class="ti-d">${t.d}</div></div></div>`).join("");
+  document.getElementById("tab-tips").innerHTML = html;
+}
+
+// ── INIT ──────────────────────────────────────────────────
+renderItinerary();
+</script>
+</body>
+</html>
